@@ -1,0 +1,5 @@
+// Root project: shared settings only. Every loader module is self-contained.
+allprojects {
+    group = mod_group
+    version = mod_version
+}

@@ -1,0 +1,36 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    // Minecraft ships Gson on every loader, so it is not bundled.
+    compileOnly "com.google.code.gson:gson:${gson_version}"
+
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation "com.google.code.gson:gson:${gson_version}"
+}
+
+test {
+    useJUnitPlatform()
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}
+
+// Release tooling: ./gradlew :common:signManifest -Pargs="sign key.priv payload.json manifest.json"
+tasks.register('signManifest', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'net.vanillaplus.vpguard.tools.ManifestSigner'
+    args = (project.findProperty('args') ?: '').toString().split(' ').findAll { !it.isEmpty() }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "vpguard_client",
+  "version": "${version}",
+  "name": "VPGuard Client",
+  "description": "Client-side security check for VanillaPlus servers. Reports the loaded mods to the server; never blocks, modifies or deletes anything.",
+  "authors": ["VanillaPlus"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["net.vanillaplus.vpguard.fabric.VPGuardFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

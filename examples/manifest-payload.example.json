@@ -1,0 +1,14 @@
+{
+  "sequence": 1,
+  "issued_at": 1765800000000,
+  "releases": [
+    {
+      "version": "1.0.1",
+      "loader": "fabric",
+      "minecraft_version": "26.3",
+      "url": "https://example.com/vpguard/vpguard-client-1.0.1-fabric-26.3.jar",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size": 123456
+    }
+  ]
+}

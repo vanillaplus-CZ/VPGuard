@@ -1,0 +1,19 @@
+{
+  "rules_version": "2026.12.1",
+  "trusted_ids": ["vpguard_client", "minecraft", "java", "fabricloader", "fabric-api", "neoforge", "forge", "quilt_loader", "mixinextras"],
+  "trusted_id_prefixes": ["fabric-"],
+  "whitelist_ids": ["sodium", "lithium", "iris", "modmenu", "ferritecore"],
+  "blacklist": [
+    { "mod_id": "meteor-client", "label": "Meteor Client" },
+    { "mod_id": "wurst", "label": "Wurst Client" },
+    { "mod_id": "liquidbounce", "label": "LiquidBounce" },
+    { "mod_id": "bleachhack", "label": "BleachHack" },
+    { "mod_id": "aristois", "label": "Aristois" }
+  ],
+  "bot": [
+    { "mod_id": "baritone", "label": "Baritone" },
+    { "mod_id": "automatone", "label": "Automatone" }
+  ],
+  "suspicious_patterns": ["killaura", "aimbot", "x-?ray", "autoclick", "scaffold", "nofall", "cheat", "hack"],
+  "known_hashes": []
+}

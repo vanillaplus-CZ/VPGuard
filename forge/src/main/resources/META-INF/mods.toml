@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All-Rights-Reserved"
+
+[[mods]]
+modId = "vpguard_client"
+version = "${version}"
+displayName = "VPGuard Client"
+authors = "VanillaPlus"
+description = '''Client-side security check for VanillaPlus servers. Reports the loaded mods to the server; never blocks, modifies or deletes anything.'''
+
+[[dependencies.vpguard_client]]
+modId = "forge"
+mandatory = true
+versionRange = "[66,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.vpguard_client]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[26.3,26.4)"
+ordering = "NONE"
+side = "CLIENT"

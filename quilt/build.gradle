@@ -1,0 +1,48 @@
+// Quilt Loader runs Fabric-format mods through its Fabric compatibility layer, and the Quilt Standard
+// Libraries have no 26.x release, so the Quilt build is the Fabric source set packaged as its own artifact.
+// FabricPlatform reports loader="quilt" at runtime when "quilt_loader" is present.
+plugins {
+    id 'net.fabricmc.fabric-loom'
+}
+
+base { archivesName = 'vpguard-client' }
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(java_version.toInteger()) }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = java_version.toInteger()
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+sourceSets.main {
+    java {
+        srcDir '../mc-shared/src/main/java'
+        srcDir '../fabric-shared/src/main/java'
+        srcDir '../fabric/src/main/java'
+    }
+    resources.srcDir '../fabric/src/main/resources'
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    implementation project(':common')
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+jar {
+    archiveClassifier = "quilt-${minecraft_version}"
+    from(project(':common').sourceSets.main.output)
+}

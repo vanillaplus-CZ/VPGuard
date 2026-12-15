@@ -1,0 +1,50 @@
+// Forge 26.x uses ForgeGradle 7 and EventBus 7. This module is the least verified one: see BUILD.md.
+plugins {
+    id 'net.minecraftforge.gradle'
+}
+
+base { archivesName = 'vpguard-client' }
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(java_version.toInteger()) }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = java_version.toInteger()
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net/' }
+}
+
+sourceSets.main.java {
+    srcDir '../mc-shared/src/main/java'
+    // Forge uses its own channel API instead of CustomPacketPayload.
+    exclude '**/VPGuardPayload.java'
+}
+
+minecraft {
+    // Unobfuscated Minecraft: no mappings channel.
+    runs {
+        client {
+            workingDir.set(file('run'))
+        }
+    }
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+    implementation project(':common')
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') { expand 'version': project.version }
+}
+
+jar {
+    archiveClassifier = "forge-${minecraft_version}"
+    from(project(':common').sourceSets.main.output)
+}
